@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgptg0o0t0nik"]
+
+[ext_resource type="Texture2D" uid="uid://bwelnf4hn2w2g" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Extras/bullet.png" id="1_3kmlv"]
+[ext_resource type="Script" uid="uid://c75b3ye5nr66n" path="res://Scripts/balle.gd" id="1_kk4o4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kk4o4"]
+radius = 547.84296
+
+[node name="Balle" type="Node2D"]
+scale = Vector2(0.026324347, 0.025332635)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("1_kk4o4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_kk4o4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture = ExtResource("1_3kmlv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Area2D"]
+scale = Vector2(120.06218, -98.776024)
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="screen_exited" from="Area2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

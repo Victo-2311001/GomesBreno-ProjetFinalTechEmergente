@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://cy4eicfctoci"]
+
+[ext_resource type="PackedScene" uid="uid://b5kufkbs1irbh" path="res://Personnage/Joueur.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b8obfeuw88ny0" path="res://Ennemis/chasseur.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://boop45ml7yof3" path="res://Construction/Maison.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ceaecr1bjyase" path="res://Ennemis/sprinteur.tscn" id="4_1bvp3"]
+
+[node name="Main" type="Node2D" groups=["ennemis"]]
+
+[node name="Joueur" parent="." instance=ExtResource("1_0xm2m")]
+position = Vector2(491, 507)
+
+[node name="Maison" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(582.00006, 322.00003)
+scale = Vector2(0.044575367, 0.08559938)
+
+[node name="chasseur" parent="." instance=ExtResource("2_0xm2m")]
+
+[node name="sprinteur" parent="." instance=ExtResource("4_1bvp3")]

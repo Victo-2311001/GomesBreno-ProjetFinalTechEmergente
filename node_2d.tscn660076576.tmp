@@ -1,0 +1,104 @@
+[gd_scene load_steps=19 format=3 uid="uid://b5kufkbs1irbh"]
+
+[ext_resource type="Script" uid="uid://bip3j60ngg1qn" path="res://Assets/Scripts/character_body_2d.gd" id="1_fg7i4"]
+[ext_resource type="Texture2D" uid="uid://dahyg6yatnbuu" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/idle_0.png" id="2_gwne5"]
+[ext_resource type="Texture2D" uid="uid://hx63lro73wyg" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/idle_1.png" id="3_hpu6p"]
+[ext_resource type="Texture2D" uid="uid://dng74f0ts8vjx" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/idle_2.png" id="4_op2xg"]
+[ext_resource type="Texture2D" uid="uid://c6778xw7o0waj" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/idle_3.png" id="5_1nvmp"]
+[ext_resource type="Texture2D" uid="uid://d224hcyhxrp7o" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/idle_4.png" id="6_el1jj"]
+[ext_resource type="Texture2D" uid="uid://dbibsahkbdgb1" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/idle_5.png" id="7_03fgm"]
+[ext_resource type="Texture2D" uid="uid://b4cywn2rb8y1" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_0.png" id="8_uu23e"]
+[ext_resource type="Texture2D" uid="uid://du3w5vu3mlt26" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_1.png" id="9_ny2ev"]
+[ext_resource type="Texture2D" uid="uid://c5l5ekawk3byt" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_2.png" id="10_jiy1d"]
+[ext_resource type="Texture2D" uid="uid://bd6ealrcmewjf" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_3.png" id="11_ud1os"]
+[ext_resource type="Texture2D" uid="uid://b3wwgq6u2bdjn" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_4.png" id="12_fpmp2"]
+[ext_resource type="Texture2D" uid="uid://dd105baq16ved" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_5.png" id="13_xiv05"]
+[ext_resource type="Texture2D" uid="uid://wlyhhd5c6pw4" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_6.png" id="14_uybdb"]
+[ext_resource type="Texture2D" uid="uid://ctc2jkj08osf8" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Full body animated characters/Char 1/with hands/walk_7.png" id="15_uh8xd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flf07"]
+size = Vector2(97, 138)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ebxd8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gwne5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hpu6p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_op2xg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1nvmp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_el1jj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_03fgm")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_uu23e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ny2ev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jiy1d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ud1os")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_fpmp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xiv05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_uybdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_uh8xd")
+}],
+"loop": false,
+"name": &"Walk",
+"speed": 10.0
+}]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d2bti"]
+distance = -46.0
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Joueur" type="CharacterBody2D" parent="."]
+position = Vector2(-141, -104)
+script = ExtResource("1_fg7i4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Joueur"]
+position = Vector2(492.5, 231)
+shape = SubResource("RectangleShape2D_flf07")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Joueur"]
+texture_filter = 1
+position = Vector2(494, 166.00002)
+scale = Vector2(0.23388673, 0.19238283)
+sprite_frames = SubResource("SpriteFrames_ebxd8")
+animation = &"Walk"
+frame = 7
+frame_progress = 1.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(586, 465)
+scale = Vector2(5.9999986, 1)
+shape = SubResource("WorldBoundaryShape2D_d2bti")

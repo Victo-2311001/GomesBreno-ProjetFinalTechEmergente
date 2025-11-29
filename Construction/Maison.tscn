@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://boop45ml7yof3"]
+
+[ext_resource type="Texture2D" uid="uid://d2v5t3wejk5vn" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Environment/rock1.png" id="1_5u5b8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5u5b8"]
+size = Vector2(672, 904)
+
+[node name="Maison" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5769043, 0.5124512)
+texture = ExtResource("1_5u5b8")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-17.307129, -10.249023)
+scale = Vector2(0.5769043, 0.5124512)
+shape = SubResource("RectangleShape2D_5u5b8")

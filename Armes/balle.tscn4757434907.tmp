@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dgptg0o0t0nik"]
+
+[ext_resource type="Texture2D" uid="uid://bwelnf4hn2w2g" path="res://Assets/Free 2D Animated Vector Game Character Sprites/Extras/bullet.png" id="1_3kmlv"]
+[ext_resource type="Script" uid="uid://c75b3ye5nr66n" path="res://Scripts/balle.gd" id="1_kk4o4"]
+
+[node name="Balle" type="Node2D"]
+scale = Vector2(0.05, 0.05)
+script = ExtResource("1_kk4o4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_3kmlv")
